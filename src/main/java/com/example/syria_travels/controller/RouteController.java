@@ -1,0 +1,32 @@
+package com.example.syria_travels.controller;
+
+import com.example.syria_travels.model.Company;
+import com.example.syria_travels.model.Route;
+import com.example.syria_travels.service.RouteService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/routes")
+public class RouteController {
+
+    @Autowired
+    private RouteService routeService;
+
+    @GetMapping("/companies")
+    public ResponseEntity<?> getCompany(@RequestParam String from , @RequestParam String to){
+        List<Company> companies = routeService.getCompaniesByRoute(from, to);
+        if (companies.isEmpty()) {
+            return ResponseEntity.ok("لا توجد شركات نقل لهذا المسار حاليا نرجو تفهمكم");
+        }
+        return ResponseEntity.ok(companies);
+    }
+
+    @GetMapping("/company/{companyId}")
+    public ResponseEntity<List<Route>> getRoutesByCompany(@PathVariable Long companyId) {
+        return ResponseEntity.ok(routeService.findRoutesByCompany(companyId));
+    }
+}
