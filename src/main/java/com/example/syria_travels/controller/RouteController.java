@@ -17,7 +17,7 @@ public class RouteController {
     private RouteService routeService;
 
     @GetMapping("/companies")
-    public ResponseEntity<?> getCompany(@RequestParam String from , @RequestParam String to){
+    public ResponseEntity<?> getCompany(@RequestParam String from, @RequestParam String to) {
         List<Company> companies = routeService.getCompaniesByRoute(from, to);
         if (companies.isEmpty()) {
             return ResponseEntity.ok("لا توجد شركات نقل لهذا المسار حاليا نرجو تفهمكم");
@@ -25,8 +25,14 @@ public class RouteController {
         return ResponseEntity.ok(companies);
     }
 
-    @GetMapping("/company/{companyId}")
-    public ResponseEntity<List<Route>> getRoutesByCompany(@PathVariable Long companyId) {
-        return ResponseEntity.ok(routeService.findRoutesByCompany(companyId));
+    @GetMapping("/by-company")
+    public ResponseEntity<?> getRoutesByCompany(@RequestParam Long companyId, @RequestParam String from, @RequestParam String to) {
+        return ResponseEntity.ok(routeService.getTripsByCompanyGroupedByDate(companyId, from, to));
+    }
+
+    @PostMapping("/add")
+    public ResponseEntity<?> addRoute(@RequestBody Route route) {
+        Route savedRoute = routeService.createRoute(route, 40);
+        return ResponseEntity.ok(savedRoute);
     }
 }
