@@ -1,5 +1,6 @@
 package com.example.syria_travels.controller;
 
+import com.example.syria_travels.model.dto.BookingRequestDto;
 import com.example.syria_travels.service.BookingService;
 import com.example.syria_travels.service.SeatService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,10 +25,17 @@ public class BookingController {
     }
 
     @PostMapping("/book")
-    public ResponseEntity<?> bookSeat(@RequestParam Long userId,
-                                      @RequestParam Long routeId,
-                                      @RequestParam int seatNumber) {
-        String message = bookingService.bookSeat(userId, routeId, seatNumber);
-        return ResponseEntity.ok(Collections.singletonMap("message", message));
+    public ResponseEntity<?> bookSeat(@RequestBody BookingRequestDto dto) {
+        try {
+            String message = bookingService.bookSeat(
+                    dto.getUserId(),
+                    dto.getTripId(),
+                    dto.getSeatNumber(),
+                    dto.getPaymentMethod()
+            );
+            return ResponseEntity.ok(message);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 }

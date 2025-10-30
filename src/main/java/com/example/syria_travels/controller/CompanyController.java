@@ -17,11 +17,11 @@ public class CompanyController {
     private CompanyService companyService;
 
     @PostMapping("/add")
-    public ResponseEntity<?> addCompany(@RequestBody Company company){
-        try{
-            Company saved=companyService.addCompany(company);
+    public ResponseEntity<?> addCompany(@RequestBody Company company) {
+        try {
+            Company saved = companyService.addCompany(company);
             return ResponseEntity.ok(saved);
-        }catch (IllegalArgumentException e){
+        } catch (IllegalArgumentException e) {
             return ResponseEntity.internalServerError().body("حدث خطأ اثناء إضافة الشركة");
         }
     }

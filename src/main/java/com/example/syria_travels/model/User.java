@@ -32,4 +32,6 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     private Role role;
+
+    private double balance=0.0;
 }

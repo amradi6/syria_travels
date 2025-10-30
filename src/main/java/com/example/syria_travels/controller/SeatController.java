@@ -21,7 +21,7 @@ public class SeatController {
 
     @GetMapping("/by-trip")
     public ResponseEntity<?> getSeatsByTrip(@RequestParam Long routeId) {
-        List<Seat> seats = seatService.getSeatsByTour(routeId) ;
+        List<Seat> seats = seatService.getSeatsByTour(routeId);
         if (seats.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("لا توجد مقاعد لهذه الرحلة");
         }

@@ -31,8 +31,14 @@ public class RouteController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<?> addRoute(@RequestBody Route route) {
-        Route savedRoute = routeService.createRoute(route, 40);
-        return ResponseEntity.ok(savedRoute);
+    public ResponseEntity<?> addRoute(@RequestParam int totalSeats,
+                                      @RequestParam Long companyId,
+                                      @RequestBody Route route) {
+        try {
+            Route saved = routeService.createRoute(route, companyId, totalSeats);
+            return ResponseEntity.ok(saved);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 }

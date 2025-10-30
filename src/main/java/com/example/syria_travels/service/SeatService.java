@@ -17,7 +17,7 @@ public class SeatService {
         return seatRepository.findByRouteIdAndBookedFalse(routeId);
     }
 
-    public List<Seat> getSeatsByTour(Long routeId){
+    public List<Seat> getSeatsByTour(Long routeId) {
         return seatRepository.findByRouteId(routeId);
     }
 }

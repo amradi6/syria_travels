@@ -7,5 +7,5 @@ import java.util.List;
 
 public interface RouteRepository extends JpaRepository<Route, Long> {
 
-    List<Route> findByFromCityAndToCity(String fromCity,String toCity);
+    List<Route> findByFromCityAndToCity(String fromCity, String toCity);
 }

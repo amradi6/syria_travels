@@ -46,13 +46,13 @@ public class UserService {
         return "تم إنشاء الحساب بنجاح";
     }
 
-    public String loginUser(UserLoginDto userLoginDto){
-        Optional<User> userOpt =userRepository.findByEmail(userLoginDto.getEmail());
-        if(userOpt.isEmpty()) {
+    public String loginUser(UserLoginDto userLoginDto) {
+        Optional<User> userOpt = userRepository.findByEmail(userLoginDto.getEmail());
+        if (userOpt.isEmpty()) {
             throw new IllegalArgumentException("المستخدم غير موجود الرجاء عمل حساب");
         }
         User user = userOpt.get();
-        if (!passwordEncoder.matches(userLoginDto.getPassword(),user.getPassword())){
+        if (!passwordEncoder.matches(userLoginDto.getPassword(), user.getPassword())) {
             throw new IllegalArgumentException("كلمة المرور غير صحيحة");
         }
         return "تم تسجيل الدخول بنجاح";

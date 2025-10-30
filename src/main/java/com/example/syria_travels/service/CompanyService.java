@@ -11,10 +11,11 @@ public class CompanyService {
     @Autowired
     private CompanyRepository companyRepository;
 
-    public Company addCompany(Company company){
-        if (company.getName()==null || company.getName().isEmpty()){
+    public Company addCompany(Company company) {
+        if (company.getName() == null || company.getName().isEmpty()) {
             throw new IllegalArgumentException("اسم الشركة مطلوب");
         }
         return companyRepository.save(company);
     }
+
 }
